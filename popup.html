@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kairos - Minimalist Focus Timer</title>
+  <!-- Google Fonts: Inter for general text, JetBrains Mono or similar for the timer digits -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- MAIN TIMER VIEW -->
+    <div id="main-view" class="view-panel active">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="logo">
+          K A I R O S<span class="dot"></span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-float" class="icon-btn" title="Float Window" aria-label="Float Window">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </button>
+          <button id="btn-settings" class="icon-btn" title="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Timer Ring & Digital Clock -->
+      <main class="timer-section">
+        <div class="timer-wrapper">
+          <!-- Minimal Ring Visualization -->
+          <svg id="progress-ring-svg" class="progress-ring" width="200" height="200" viewBox="0 0 200 200">
+            <!-- Background Ring -->
+            <circle class="progress-ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="4" />
+            <!-- Active Progress Ring -->
+            <circle id="progress-ring-active" class="progress-ring-active" cx="100" cy="100" r="90" fill="none" stroke-width="4" stroke-linecap="round" />
+          </svg>
+
+          <!-- Melting Ice Glass Visualization -->
+          <div id="ice-glass-container" class="ice-glass-container hidden">
+            <svg class="glass-svg" width="130" height="170" viewBox="0 0 130 170">
+              <defs>
+                <clipPath id="glass-inner-clip">
+                  <path d="M 28 15 L 18 135 A 8 8 0 0 0 26 143 L 104 143 A 8 8 0 0 0 112 135 L 102 15 Z" />
+                </clipPath>
+              </defs>
+              <g clip-path="url(#glass-inner-clip)">
+                <rect id="ice-water" x="0" y="135" width="130" height="170" fill="var(--accent-sage)" opacity="0.25" />
+              </g>
+              <g id="ice-cubes-group" clip-path="url(#glass-inner-clip)">
+                <g id="ice-cube-1-group" transform-origin="44 82">
+                  <rect id="ice-cube-1" class="ice-cube" x="32" y="70" width="24" height="24" rx="4" fill="rgba(255, 255, 255, 0.45)" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
+                </g>
+                <g id="ice-cube-2-group" transform-origin="81 98">
+                  <rect id="ice-cube-2" class="ice-cube" x="68" y="85" width="26" height="26" rx="4" fill="rgba(255, 255, 255, 0.45)" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
+                </g>
+                <g id="ice-cube-3-group" transform-origin="61 121">
+                  <rect id="ice-cube-3" class="ice-cube" x="48" y="108" width="26" height="26" rx="4" fill="rgba(255, 255, 255, 0.45)" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1" />
+                </g>
+              </g>
+              <path class="glass-outline" d="M 25 10 L 15 135 A 10 10 0 0 0 25 145 L 105 145 A 10 10 0 0 0 115 135 L 105 10" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="timer-display-container">
+            <div id="timer-digits" class="timer-digits">25:00</div>
+            <div id="timer-status" class="timer-status">focusing</div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Controls -->
+      <section class="controls-section">
+        <button id="btn-reset" class="control-btn secondary" title="Reset Session" aria-label="Reset Timer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+          </svg>
+        </button>
+
+        <button id="btn-play-pause" class="control-btn primary" title="Start Session" aria-label="Play or Pause Timer">
+          <svg id="play-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          <svg id="pause-icon" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Quotes Footer -->
+      <footer class="quotes-footer">
+        <div class="quote-container">
+          <div class="quote-header">
+            <svg class="quote-mark" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" opacity="0.3">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 10.017-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-11zm-12 0v-7.391c0-5.704 3.748-9.57 10.016-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-11z"/>
+            </svg>
+            <button id="btn-next-quote" class="inline-icon-btn" title="New Quote" aria-label="Next Quote">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+              </svg>
+            </button>
+          </div>
+          <blockquote id="quote-text" class="quote-text">Focus is a matter of deciding what things you're not going to do.</blockquote>
+          <cite id="quote-author" class="quote-author">— John Carmack</cite>
+        </div>
+      </footer>
+    </div>
+
+    <!-- SETTINGS VIEW -->
+    <div id="settings-view" class="view-panel">
+      <!-- Header -->
+      <header class="app-header">
+        <button id="btn-back" class="icon-btn" title="Back" aria-label="Go Back">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <div class="logo settings-title">SETTINGS</div>
+        <div style="width: 32px;"></div> <!-- Spacer for centering title -->
+      </header>
+
+      <!-- Settings List -->
+      <main class="settings-content">
+        <!-- Session Duration -->
+        <div class="settings-group">
+          <div class="settings-label-container">
+            <span class="settings-label">Duration</span>
+            <span id="duration-val" class="settings-value">25 min</span>
+          </div>
+          <input type="range" id="input-duration" min="1" max="120" value="25" class="custom-slider">
+          <div class="preset-chips">
+            <button class="chip-btn" data-value="15">15m</button>
+            <button class="chip-btn active" data-value="25">25m</button>
+            <button class="chip-btn" data-value="45">45m</button>
+            <button class="chip-btn" data-value="60">60m</button>
+          </div>
+        </div>
+
+        <!-- Visual Theme Selection -->
+        <div class="settings-group">
+          <div class="settings-label-container">
+            <span class="settings-label">Visual Theme</span>
+          </div>
+          <div class="custom-select-wrapper">
+            <select id="select-theme" class="custom-select">
+              <option value="ring" selected>Minimal Ring</option>
+              <option value="ice">Melting Ice</option>
+            </select>
+            <div class="select-arrow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- Quote Rotation Frequency -->
+        <div class="settings-group">
+          <div class="settings-label-container">
+            <span class="settings-label">Quote Frequency</span>
+          </div>
+          <div class="custom-select-wrapper">
+            <select id="select-frequency" class="custom-select">
+              <option value="15">Every 15 Seconds (Demo)</option>
+              <option value="60">Every 1 Minute</option>
+              <option value="300">Every 5 Minutes</option>
+              <option value="600" selected>Every 10 Minutes</option>
+              <option value="1800">Every 30 Minutes</option>
+            </select>
+            <div class="select-arrow">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notifications & Sound Toggle -->
+        <div class="settings-group toggle-group">
+          <div class="toggle-container">
+            <div>
+              <span class="settings-label">Desktop Alerts</span>
+              <p class="settings-sublabel">Notify on timer completion</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-notify" checked>
+              <span class="switch-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- App Footer Credits -->
+        <div class="settings-info">
+          <p>Kairos Focus Timer • v1.0.0</p>
+          <p class="quote-info-subtext">Philosophical quotes automatically cycle during focus sessions based on your frequency selection.</p>
+        </div>
+      </main>
+    </div>
+
+  </div>
+  
+  <!-- Scripts -->
+  <script src="quotes.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

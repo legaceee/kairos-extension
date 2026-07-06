@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Soft Dark Charcoal Background -->
+  <rect width="128" height="128" rx="28" fill="#121315" />
+  
+  <!-- Outer Subtle Ring -->
+  <circle cx="64" cy="64" r="48" fill="none" stroke="#2C2E33" stroke-width="4" />
+  
+  <!-- Sage Green Accent Segment (representing timer progress) -->
+  <path d="M 64 16 A 48 48 0 0 1 112 64" fill="none" stroke="#A8C3A0" stroke-width="6" stroke-linecap="round" />
+  
+  <!-- Minimalist Dial Center -->
+  <circle cx="64" cy="64" r="5" fill="#E2D6C5" />
+  
+  <!-- Elegant Hands -->
+  <line x1="64" y1="64" x2="64" y2="34" stroke="#E2D6C5" stroke-width="4" stroke-linecap="round" />
+  <line x1="64" y1="64" x2="84" y2="64" stroke="#E2D6C5" stroke-width="3" stroke-linecap="round" />
+</svg>
